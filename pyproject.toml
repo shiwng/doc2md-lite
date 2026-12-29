@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "doc2md-lite"
-version = "1.3.0"
+version = "1.3.1"
 description = "Turn a text PDF or HTML file into clean Markdown, with tables kept as Markdown tables. Runs locally. CLI and optional MCP server."
 readme = "README.md"
 license = "MIT"
@@ -15,7 +15,7 @@ dependencies = [
   "pdfplumber>=0.10",
   "beautifulsoup4>=4.12",
 ]
-keywords = ["pdf", "html", "markdown", "pdf-to-markdown", "html-to-markdown", "llm", "rag", "cli", "mcp", "mcp-server", "ocr", "reading-order"]
+keywords = ["pdf", "html", "markdown", "pdf-to-markdown", "html-to-markdown", "pdf-to-text", "document-conversion", "llm", "rag", "cli", "mcp", "mcp-server", "ocr", "reading-order"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Environment :: Console",
@@ -28,7 +28,9 @@ classifiers = [
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
   "Topic :: Text Processing :: Markup :: Markdown",
+  "Topic :: Text Processing :: Markup :: HTML",
   "Topic :: Utilities",
 ]
 
@@ -44,6 +46,8 @@ Source = "https://github.com/tidybytetools/doc2md-lite"
 Issues = "https://github.com/tidybytetools/doc2md-lite/issues"
 Changelog = "https://github.com/tidybytetools/doc2md-lite/blob/main/CHANGELOG.md"
 Buy = "https://tidybyte.gumroad.com/l/frlkv"
+"Free web tool" = "https://tidybytetools.com/tools/doc2md/"
+Apify = "https://apify.com/tidybytetools/doc-to-markdown"
 
 
 [project.scripts]

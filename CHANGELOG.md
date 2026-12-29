@@ -2,6 +2,11 @@
 
 What changed in doc2md-lite, newest first.
 
+## 1.3.1 - 2026-12-29
+
+- README: search-phrase title, PyPI downloads badge, a 10-second quickstart and a "Use it hosted / no install" section linking the free web tool and the hosted Apify version. Links to images and translations are absolute, so the PyPI page shows them.
+- PyPI metadata: added project URLs for the free web tool and the Apify version, more keywords, and Python 3.14 and topic classifiers. No code changes.
+
 ## 1.3.0 - 2026-12-15
 
 Better PDF output, measured on the public [benchmark](https://github.com/tidybytetools/benchmark) cases (tests built from them are in `tests/test_bench_cases.py`):

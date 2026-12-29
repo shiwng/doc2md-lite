@@ -7,7 +7,7 @@
   </a>
 </p>
 
-# doc2md-lite
+# doc2md-lite: PDF to Markdown and HTML to Markdown converter
 
 <!-- tbt-top-cta -->
 [![Run it hosted, no install](https://img.shields.io/badge/Run%20it%20hosted-no%20install-0b7285?style=for-the-badge)](https://apify.com/tidybytetools/doc-to-markdown?ref=readme_top_button)
@@ -23,10 +23,11 @@
 [![Apify](https://apify.com/actor-badge?actor=tidybytetools/doc-to-markdown)](https://apify.com/tidybytetools/doc-to-markdown?ref=readme)
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/tidybytetools/doc2md-lite)
 [![PyPI](https://img.shields.io/pypi/v/doc2md-lite)](https://pypi.org/project/doc2md-lite/)
+[![Downloads](https://img.shields.io/pypi/dm/doc2md-lite)](https://pypi.org/project/doc2md-lite/)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/tidybytetools/doc2md-lite/badge)](https://scorecard.dev/viewer/?uri=github.com/tidybytetools/doc2md-lite)
 [![Glama](https://glama.ai/mcp/servers/tidybytetools/doc2md-lite/badges/score.svg)](https://glama.ai/mcp/servers/tidybytetools/doc2md-lite)
 
-🌐 [English](README.md) · [日本語](README.ja.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
+🌐 [English](https://github.com/tidybytetools/doc2md-lite/blob/main/README.md) · [日本語](https://github.com/tidybytetools/doc2md-lite/blob/main/README.ja.md) · [简体中文](https://github.com/tidybytetools/doc2md-lite/blob/main/README.zh-CN.md) · [Español](https://github.com/tidybytetools/doc2md-lite/blob/main/README.es.md) · [Português (Brasil)](https://github.com/tidybytetools/doc2md-lite/blob/main/README.pt-BR.md)
 
 **Free. No API key. Runs on your own computer, so your files stay with you.**
 
@@ -44,6 +45,16 @@ Need it in the cloud with no install? The pay-per-use version is on [Apify](http
 - You need Word files or RAG chunks from this tool. Those are in the paid version.
 
 **Alternative to:** MarkItDown and pymupdf4llm for the text-PDF and HTML case. pymupdf4llm uses the AGPL license; this one is MIT.
+
+## Quickstart (about 10 seconds)
+
+```bash
+pip install doc2md-lite
+doc2md-lite report.pdf        # writes report.md
+doc2md-lite page.html -o -    # print the Markdown on screen
+```
+
+The output of a real run is in the example below.
 
 ## Example
 
@@ -77,7 +88,7 @@ curl https://example.com/api/returns
 
 Scanned pages are skipped. This free tool does not read Word files and does not download web pages — save the page first.
 
-![A terminal run of doc2md-lite turning a saved help page into Markdown](docs/demo.gif)
+![A terminal run of doc2md-lite turning a saved help page into Markdown](https://raw.githubusercontent.com/tidybytetools/doc2md-lite/main/docs/demo.gif)
 
 Need Word files, chunks for AI search (RAG), whole folders or page ranges? The paid version does that: **[doc2md on Gumroad](https://tidybyte.gumroad.com/l/frlkv?utm_source=github&utm_medium=readme&utm_campaign=doc2md-lite)**
 
@@ -388,6 +399,12 @@ triage("report.pdf")   # per page: chars, image_ratio, replacement_ratio, flag (
 pip install pdfplumber beautifulsoup4 reportlab "mcp<2"
 python3 -m unittest discover tests
 ```
+
+## Use it hosted / no install
+
+- **Free web tool, no install:** [Free PDF and web page to Markdown tool in your browser](https://tidybytetools.com/tools/doc2md/). It runs in your browser.
+- **Hosted API on Apify, no install:** [PDF Text Extractor and PDF to Markdown on Apify](https://apify.com/tidybytetools/doc-to-markdown?ref=readme). Convert PDFs, Word files and web pages to Markdown or text in the cloud, with no install.
+- **Local and free:** this package, on your own computer.
 
 ## FAQ
 
