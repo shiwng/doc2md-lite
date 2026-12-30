@@ -2,6 +2,10 @@
 
 What changed in doc2md-lite, newest first.
 
+## 1.3.2 - 2026-12-29
+
+- README: new "Keeps PDF tables as Markdown tables" section with a real before/after from a test PDF, and an "Install size and dependencies" comparison measured on Dec 29, 2026. No code changes.
+
 ## 1.3.1 - 2026-12-29
 
 - README: search-phrase title, PyPI downloads badge, a 10-second quickstart and a "Use it hosted / no install" section linking the free web tool and the hosted Apify version. Links to images and translations are absolute, so the PyPI page shows them.

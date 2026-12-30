@@ -202,6 +202,56 @@ When you run it in a terminal it ends with one short line about the paid version
 | Whole folders, sub-folders too | no | yes |
 | Page ranges and password-protected PDFs | no | yes |
 
+## Keeps PDF tables as Markdown tables
+
+When a PDF is turned into plain text, a table becomes lines of spaced-out words, and empty cells disappear. doc2md-lite finds the table and writes it as a Markdown table, with empty cells kept in place.
+
+Sample file: `tests/fixtures/bench/07-ruled-empty-cells.pdf` from this repo.
+
+Before, plain text from the PDF (`pdftotext -layout`):
+
+```text
+Plan
+
+       Task         Owner   Due      Notes
+
+       Draft spec   Ana              Waiting on legal
+
+       Review               Dec 14
+
+       Ship         Lee     Dec 20   Needs QA
+
+       Retro
+```
+
+After, a real run of `doc2md-lite 07-ruled-empty-cells.pdf -o -`:
+
+```markdown
+Plan
+
+| Task | Owner | Due | Notes |
+| --- | --- | --- | --- |
+| Draft spec | Ana |  | Waiting on legal |
+| Review |  | Dec 14 |  |
+| Ship | Lee | Dec 20 | Needs QA |
+| Retro |  |  |  |
+```
+
+The empty Owner, Due and Notes cells stay empty, so each value stays in its own column. Tables with no border lines are found too (see Known limits for hard layouts).
+
+## Install size and dependencies
+
+| Tool (version installed) | Install size on disk | Packages installed |
+| --- | --- | --- |
+| md-chunk-lite 1.2.1 | 14 MB | 1 (no dependencies) |
+| doc2md-lite 1.3.1 | 76 MB | 12 |
+| camelot-py 2.3.0 | 394 MB | 14 |
+| markitdown[all] 0.1.10 | 398 MB | 52 |
+| marker-pdf 2.2.1 | 722 MB | 67 |
+| docling 2.159.2 | 6.5 GB | 127 |
+
+How we measured (Dec 29, 2026, Debian GNU/Linux 13, Python 3.13.5, x86-64): each tool was installed on its own with `pip install --no-cache-dir` into a fresh virtual environment. "Install size" is `du -sh` of that environment's `site-packages` folder, and "Packages installed" is the number of lines from `pip list`, not counting pip itself. Both numbers include pip's own files in the folder (about 14 MB), which is why md-chunk-lite shows 14 MB even though it has no dependencies. Sizes cover installed packages only, not models that some tools download the first time they run. On Linux, docling's default install pulls in GPU (CUDA) builds of PyTorch, which is most of its size. The bigger tools do more than ours: they read more file types, and some use AI models for layout and OCR. Our tools are small and focused on one job each.
+
 ## Other good free tools
 
 Pick what fits you. [MarkItDown](https://github.com/microsoft/markitdown) reads many more file types. [pandoc](https://pandoc.org/) is great for Word and HTML but does not read PDFs. [pymupdf4llm](https://github.com/pymupdf/RAG) is fast on PDFs but uses the AGPL license. doc2md-lite is small, MIT, keeps PDF tables as tables, and has an MCP server built in.
